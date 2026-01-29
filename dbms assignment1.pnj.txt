@@ -1,0 +1,79 @@
+ CREATE TABLE Student (
+  RollNo INT,
+  SName VARCHAR2(50),
+  Dept VARCHAR2(20),
+  Age INT,
+  Phone VARCHAR2(15)
+);
+Table created.
+CREATE TABLE Course (
+  CourseID INT,
+  CourseName VARCHAR2(50),
+  Credits INT
+);
+Table created.
+ ALTER TABLE Student ADD City VARCHAR2(30);
+ Table altered.
+ ALTER TABLE Student ADD Semester INT;
+ Table altered.
+ ALTER TABLE Student RENAME COLUMN Phone TO MobileNo;
+Table altered.
+DROP TABLE Course;
+ Table dropped.
+ DESC Student;
+ Name        Null?   Type
+-----------------------------
+ROLLNO             NUMBER
+SNAME              VARCHAR2(50)
+DEPT               VARCHAR2(20)
+AGE                NUMBER
+MOBILENO           VARCHAR2(15)
+CITY               VARCHAR2(30)
+SEMESTER           NUMBER
+INSERT INTO Student VALUES (101,'Rahul','CSE',21,'9876543210','Delhi',5);
+INSERT INTO Student VALUES (102,'Amit','ECE',20,'9123456789','Patna',3);
+INSERT INTO Student VALUES (103,'Neha','CSE',22,'9988776655','Gaya',6);
+INSERT INTO Student VALUES (104,'Pooja','ME',19,'9090909090','Ranchi',4);
+INSERT INTO Student VALUES (105,'Ravi','CE',23,'8888888888','Patna',7);
+ COMMIT;
+1 row created.
+1 row created.
+1 row created.
+1 row created.
+1 row created.
+Commit complete.
+SELECT * FROM Student;
+ROLLNO SNAME  DEPT AGE MOBILENO     CITY     SEMESTER
+-----------------------------------------------------
+101    Rahul  CSE  21 9876543210   Delhi    5
+102    Amit   ECE  20 9123456789   Patna    3
+103    Neha   CSE  22 9988776655   Gaya     6
+104    Pooja  ME   19 9090909090   Ranchi   4
+105    Ravi   CE   23 8888888888   Patna    7
+SELECT RollNo, SName FROM Student;
+ROLLNO SNAME
+-------------
+101    Rahul
+102    Amit
+103    Neha
+104    Pooja
+105    Ravi
+SELECT * FROM Student WHERE Dept='CSE';
+101 Rahul CSE 21 9876543210 Delhi 5
+103 Neha  CSE 22 9988776655 Gaya  6
+SELECT * FROM Student WHERE Age > 20;
+101 Rahul CSE 21 ...
+103 Neha  CSE 22 ...
+105 Ravi  CE  23 ...
+ UPDATE Student SET Dept='ECE' WHERE RollNo=101;
+ 1 row updated.
+ UPDATE Student SET City='Patna' WHERE SName='Rahul';
+1 row updated.
+ UPDATE Student SET Age = Age + 1;
+ 5 rows updated.
+DELETE FROM Student WHERE RollNo=105;
+ 1 row deleted.
+ DELETE FROM Student;
+ 4 rows deleted.
+ SELECT * FROM Student
+no rows selected
